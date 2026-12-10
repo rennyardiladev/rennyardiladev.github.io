@@ -350,10 +350,12 @@
   function norm(t){return (t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
   function filtrar(){
     var q=norm(inp.value.trim()), total=0;
+    var palabras=q?q.split(/\s+/).filter(Boolean):[];
     grupos.forEach(function(g){
       var vis=0;
       [].forEach.call(g.querySelectorAll('.card'),function(c){
-        var hit=!q||norm(c.textContent+' '+(c.getAttribute('data-alias')||'')).indexOf(q)>-1;
+        var hay=norm(c.textContent+' '+(c.getAttribute('data-alias')||''));
+        var hit=palabras.length===0||palabras.every(function(t){return hay.indexOf(t)>-1;});
         c.hidden=!hit;
         if(hit)vis++;
       });
