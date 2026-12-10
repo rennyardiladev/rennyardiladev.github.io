@@ -318,6 +318,11 @@
         if(hit)vis++;
       });
       g.hidden=vis===0;
+      var gc=g.querySelector('.gcount');
+      if(gc){
+        if(gc.dataset.total===undefined)gc.dataset.total=gc.textContent;
+        gc.textContent=q?String(vis):gc.dataset.total;
+      }
       total+=vis;
     });
     vacio.hidden=total>0;
