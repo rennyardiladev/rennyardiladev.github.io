@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas que resuelven en un minuto</title>
+<meta name="description" content="Quitar el fondo de una foto, foto para documentos, código QR, liquidación laboral y herramientas PDF. Todo desde el celular, sin instalar nada.">
+<meta property="og:title" content="Herramientas que resuelven en un minuto">
+<meta property="og:description" content="Cinco herramientas para el celular: foto para documentos, quitar fondo, QR, liquidación y PDF. Sin instalar nada.">
+<meta name="theme-color" content="#0b0b1a">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:#14142b;background:#f6f5fb;line-height:1.5;-webkit-font-smoothing:antialiased}
+  img,svg{display:block;max-width:100%}
+  a{color:inherit}
+  .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+
+  /* ---------- header ---------- */
+  .top{position:sticky;top:0;z-index:20;background:rgba(11,11,26,.88);backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,.08)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:58px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+  .mark{width:32px;height:32px;border-radius:10px;flex:none;
+    background:linear-gradient(135deg,#8b5cff,#ffb020);display:grid;place-items:center;
+    font-weight:800;font-size:14px;color:#0b0b1a;letter-spacing:.02em}
+  .brand b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+  .chip-top{font-size:12px;font-weight:600;color:#cfc7ff;background:rgba(139,92,255,.18);
+    border:1px solid rgba(139,92,255,.35);padding:6px 11px;border-radius:999px;white-space:nowrap}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:#0b0b1a;color:#fff;
+    padding:44px 0 56px}
+  .hero::before{content:"";position:absolute;inset:-40% -10% auto -10%;height:130%;
+    background:
+      radial-gradient(48% 46% at 18% 8%,rgba(139,92,255,.55),transparent 70%),
+      radial-gradient(42% 40% at 92% 24%,rgba(255,176,32,.42),transparent 72%),
+      radial-gradient(55% 50% at 60% 105%,rgba(0,209,178,.28),transparent 70%);
+    filter:blur(6px);pointer-events:none}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.055) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.055) 1px,transparent 1px);
+    background-size:34px 34px;
+    -webkit-mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 75%);
+    mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent 75%)}
+  .hero .wrap{position:relative;z-index:2}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;color:#e9e3ff;
+    background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);
+    padding:7px 13px;border-radius:999px}
+  .dot{width:7px;height:7px;border-radius:50%;background:#00d1b2;box-shadow:0 0 0 4px rgba(0,209,178,.18)}
+  h1{margin:18px 0 0;font-size:clamp(2.05rem,9.2vw,3.1rem);line-height:1.05;
+    letter-spacing:-.035em;font-weight:800;max-width:15ch}
+  h1 em{font-style:normal;
+    background:linear-gradient(100deg,#ffd166 0%,#ffb020 45%,#ff8a5c 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{margin:16px 0 0;font-size:clamp(1rem,4.3vw,1.12rem);color:#c9c5e4;max-width:34ch}
+  .cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    margin-top:26px;min-height:56px;padding:0 26px;border-radius:16px;
+    background:linear-gradient(135deg,#ffd166,#ffb020);color:#191400;
+    font-size:1.02rem;font-weight:800;text-decoration:none;
+    box-shadow:0 14px 34px -10px rgba(255,176,32,.75);transition:transform .15s ease}
+  .cta:active{transform:scale(.98)}
+  .cta svg{width:19px;height:19px}
+  .hero-note{margin:16px 0 0;font-size:13.5px;color:#a9a4c9}
+
+  /* ---------- tools ---------- */
+  section{padding:44px 0}
+  .sec-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  h2{margin:0;font-size:1.42rem;letter-spacing:-.02em;font-weight:800}
+  .count{font-size:12px;font-weight:700;color:#6d5bd0;background:#ece8ff;
+    padding:4px 9px;border-radius:999px}
+  .sec-sub{margin:6px 0 22px;color:#5d5a78;font-size:.96rem}
+  .cards{display:grid;gap:14px}
+  .card{display:block;text-decoration:none;background:#fff;border:1px solid #e8e5f3;
+    border-radius:20px;padding:18px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease;
+    box-shadow:0 1px 2px rgba(20,20,43,.04)}
+  .card:active{transform:scale(.99)}
+  .card-top{display:flex;align-items:center;gap:13px}
+  .ico{width:46px;height:46px;border-radius:14px;flex:none;display:grid;place-items:center;color:#fff}
+  .ico svg{width:23px;height:23px}
+  .i1{background:linear-gradient(135deg,#8b5cff,#5b2bff)}
+  .i2{background:linear-gradient(135deg,#00b894,#00997c)}
+  .i3{background:linear-gradient(135deg,#2d9cdb,#1461a8)}
+  .i4{background:linear-gradient(135deg,#ff7a59,#e03e2d)}
+  .i5{background:linear-gradient(135deg,#f0a30a,#c97c00)}
+  .card h3{margin:0;font-size:1.06rem;letter-spacing:-.015em;font-weight:750}
+  .card p{margin:12px 0 0;color:#5d5a78;font-size:.95rem}
+  .go{margin-top:14px;display:inline-flex;align-items:center;gap:7px;
+    font-weight:750;font-size:.93rem;color:#5b2bff}
+  .go svg{width:15px;height:15px}
+
+  /* ---------- upcoming ---------- */
+  .up{background:#efeafd;border-top:1px solid #e2daf9;border-bottom:1px solid #e2daf9}
+  .up h2{font-size:1.22rem}
+  .up .sec-sub{color:#5a5480}
+  .slim{background:rgba(255,255,255,.72);border:1px dashed #c6bcf0;border-radius:16px;
+    padding:15px 16px;display:flex;gap:12px;align-items:flex-start}
+  .slim + .slim{margin-top:11px}
+  .slim b{display:block;font-size:.99rem;letter-spacing:-.01em}
+  .slim span.d{display:block;margin-top:4px;color:#5d5a78;font-size:.9rem}
+  .soon{flex:none;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;
+    color:#6d5bd0;background:#e4dcff;border-radius:999px;padding:5px 9px;margin-top:1px}
+
+  /* ---------- footer ---------- */
+  footer{background:#0b0b1a;color:#a9a4c9;padding:30px 0 40px;font-size:.9rem}
+  footer .wrap{display:flex;flex-direction:column;gap:10px}
+  footer b{color:#fff;font-size:.98rem}
+  footer p{margin:0;max-width:38ch}
+  @media (min-width:640px){
+    .cards{grid-template-columns:1fr 1fr}
+    .hero{padding:64px 0 76px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#arriba">
+      <span class="mark">RA</span>
+      <b>Renny Ardila</b>
+    </a>
+    <span class="chip-top">5 herramientas</span>
+  </div>
+</header>
+
+<div class="hero" id="arriba">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Gratis y sin instalar nada</span>
+    <h1>Lo que te frena hoy, <em>listo en un minuto</em></h1>
+    <p class="sub">Herramientas para el celular: la foto del documento, el QR del negocio, el PDF que no abre. Abres, la usas y ya.</p>
+    <a class="cta" href="#herramientas">
+      Ver las herramientas
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+    </a>
+    <p class="hero-note">Funciona igual en el celular y en el computador.</p>
+  </div>
+</div>
+
+<section id="herramientas">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Las herramientas</h2>
+      <span class="count">5 listas</span>
+    </div>
+    <p class="sec-sub">Toca la que necesites. No hay que registrarse.</p>
+
+    <div class="cards">
+
+      <a class="card" href="https://rennyardiladev.github.io/fotos-documentos/">
+        <div class="card-top">
+          <span class="ico i2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M4 17l5-4 3 2 3-3 5 5"/></svg></span>
+          <h3>Foto para documentos</h3>
+        </div>
+        <p>Cédula, pasaporte y visa en el tamaño exacto. La foto no se sube a ningún servidor.</p>
+        <span class="go">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card" href="https://rennyardiladev.github.io/quitar-fondo/">
+        <div class="card-top">
+          <span class="ico i1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h6v6H4z" opacity=".55"/><path d="M14 14h6v6h-6z" opacity=".55"/><path d="M13 3l8 8-10 10-8-8z"/></svg></span>
+          <h3>Quitar el fondo</h3>
+        </div>
+        <p>Sube una foto y te la devuelvo sin fondo, lista para tu catálogo o tu estado de WhatsApp.</p>
+        <span class="go">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card" href="https://rennyardiladev.github.io/herramientas/qr.html">
+        <div class="card-top">
+          <span class="ico i3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3h-3zM20 14v.01M14 20v.01M20 20v.01"/></svg></span>
+          <h3>Código QR</h3>
+        </div>
+        <p>Un QR para tu página, tu WhatsApp o el wifi del negocio. Se descarga como imagen.</p>
+        <span class="go">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card" href="https://rennyardiladev.github.io/herramientas/liquidacion.html">
+        <div class="card-top">
+          <span class="ico i4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2.5" width="16" height="19" rx="3"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg></span>
+          <h3>Liquidación laboral</h3>
+        </div>
+        <p>Cuánto le tienen que pagar a un trabajador cuando se termina el contrato en Colombia.</p>
+        <span class="go">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+      <a class="card" href="https://rennyardiladev.github.io/herramientas-pdf/">
+        <div class="card-top">
+          <span class="ico i5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></span>
+          <h3>Herramientas PDF</h3>
+        </div>
+        <p>Escanea un papel, une, divide, comprime o pasa un PDF a Word desde el teléfono.</p>
+        <span class="go">Abrir <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="up">
+  <div class="wrap">
+    <h2>En camino</h2>
+    <p class="sec-sub">Lo que estoy armando. Cuando esté probado, aparece aquí arriba con su botón.</p>
+
+    <div class="slim">
+      <span class="soon">Pronto</span>
+      <div>
+        <b>Fotos con el fondo en blanco o azul</b>
+        <span class="d">Para cuando en la ventanilla te piden fondo blanco y en la casa no hay pared lisa.</span>
+      </div>
+    </div>
+    <div class="slim">
+      <span class="soon">Pronto</span>
+      <div>
+        <b>Tu tienda con panel de productos</b>
+        <span class="d">Subes fotos, precios y lo que hay, sin depender de nadie para cambiar el catálogo.</span>
+      </div>
+    </div>
+    <div class="slim">
+      <span class="soon">Pronto</span>
+      <div>
+        <b>Bot de WhatsApp que contesta por audio</b>
+        <span class="d">Responde las preguntas de siempre con la voz de tu negocio, a cualquier hora.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Hecho por Renny Ardila</b>
+    <p>Todo corre en tu navegador: tus fotos y tus archivos no se suben a ningún servidor.</p>
+  </div>
+</footer>
+
+</body>
+</html>
